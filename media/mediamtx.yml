@@ -1,0 +1,35 @@
+# Minimal MediaMTX profile for this MVP.
+# OBS server: rtmp://SERVER_IP:1935/live
+# OBS stream key: copy the per-camera key from /admin.
+
+logLevel: info
+logDestinations: [stdout]
+
+api: true
+apiAddress: :9997
+
+rtsp: false
+rtmp: true
+rtmpAddress: :1935
+
+hls: true
+hlsAddress: :8888
+hlsAllowOrigins: ["*"]
+hlsAlwaysRemux: true
+hlsVariant: mpegts
+hlsSegmentCount: 7
+hlsSegmentDuration: 2s
+hlsPartDuration: 500ms
+hlsSegmentMaxSize: 50M
+
+webrtc: false
+srt: false
+
+pathDefaults:
+  source: publisher
+  useAbsoluteTimestamp: true
+  runOnReady:
+  runOnNotReady:
+
+paths:
+  all_others:

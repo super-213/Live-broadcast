@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>直播后台管理</title>
+    <link rel="stylesheet" href="/styles.css?v=20260703-2">
+  </head>
+  <body class="admin-page">
+    <section id="loginScreen" class="login-screen" aria-labelledby="loginTitle">
+      <form id="loginForm" class="login-panel" method="post" action="/admin/login">
+        <span class="brand-mark large" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="M4 8.5A3.5 3.5 0 0 1 7.5 5h7A3.5 3.5 0 0 1 18 8.5v7a3.5 3.5 0 0 1-3.5 3.5h-7A3.5 3.5 0 0 1 4 15.5v-7Z"></path>
+            <path d="m18 10 3-2v8l-3-2"></path>
+          </svg>
+        </span>
+        <p class="eyebrow">ADMIN</p>
+        <h1 id="loginTitle">后台登录</h1>
+        <label>
+          <span>用户名</span>
+          <input id="loginUsername" class="input" name="username" autocomplete="username" required>
+        </label>
+        <label>
+          <span>密码</span>
+          <input id="loginPassword" class="input" name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="button primary" type="submit">登录</button>
+        <p id="loginError" class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <div id="adminShell" class="admin-shell" hidden>
+      <aside class="admin-sidebar" aria-label="后台导航">
+        <div class="brand-lockup compact">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M4 8.5A3.5 3.5 0 0 1 7.5 5h7A3.5 3.5 0 0 1 18 8.5v7a3.5 3.5 0 0 1-3.5 3.5h-7A3.5 3.5 0 0 1 4 15.5v-7Z"></path>
+              <path d="m18 10 3-2v8l-3-2"></path>
+            </svg>
+          </span>
+          <div>
+            <p class="eyebrow">LIVE OPS</p>
+            <strong>直播控制台</strong>
+          </div>
+        </div>
+        <nav class="admin-nav">
+          <button class="nav-button active" data-view="dashboard" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 13h7v7H4z"></path></svg>
+            仪表盘
+          </button>
+          <button class="nav-button" data-view="cameras" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3H4z"></path><path d="m18 10 3-2v8l-3-2"></path></svg>
+            机位管理
+          </button>
+          <button class="nav-button" data-view="settings" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5A3.5 3.5 0 1 0 12 8a3.5 3.5 0 0 0 0 7.5Z"></path><path d="M19.4 15a1.8 1.8 0 0 0 .36 1.98l.05.05a2.1 2.1 0 0 1-2.97 2.97l-.05-.05a1.8 1.8 0 0 0-1.98-.36 1.8 1.8 0 0 0-1.1 1.65V21a2.1 2.1 0 0 1-4.2 0v-.08a1.8 1.8 0 0 0-1.1-1.65 1.8 1.8 0 0 0-1.98.36l-.05.05a2.1 2.1 0 0 1-2.97-2.97l.05-.05A1.8 1.8 0 0 0 4.6 15a1.8 1.8 0 0 0-1.65-1.1H2.9a2.1 2.1 0 0 1 0-4.2h.08A1.8 1.8 0 0 0 4.6 8a1.8 1.8 0 0 0-.36-1.98l-.05-.05A2.1 2.1 0 0 1 7.16 3l.05.05A1.8 1.8 0 0 0 9.2 3.4 1.8 1.8 0 0 0 10.3 1.75V1.7a2.1 2.1 0 0 1 4.2 0v.08a1.8 1.8 0 0 0 1.1 1.65 1.8 1.8 0 0 0 1.98-.36l.05-.05a2.1 2.1 0 0 1 2.97 2.97l-.05.05A1.8 1.8 0 0 0 19.4 8c.18.66.75 1.1 1.65 1.1h.08a2.1 2.1 0 0 1 0 4.2h-.08A1.8 1.8 0 0 0 19.4 15Z"></path></svg>
+            系统设置
+          </button>
+          <button class="nav-button" data-view="logs" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a2 2 0 0 1 2 2v14l-3-2-3 2-3-2-3 2-2-1.4V6a2 2 0 0 1 2-2Z"></path><path d="M9 8h6M9 12h6M9 16h4"></path></svg>
+            日志
+          </button>
+        </nav>
+        <button id="logoutButton" class="button ghost" type="button">退出登录</button>
+      </aside>
+
+      <main class="admin-main">
+        <header class="admin-topbar">
+          <div>
+            <p class="eyebrow">CONTROL</p>
+            <h1 id="viewTitle">仪表盘</h1>
+          </div>
+          <button id="adminRefreshButton" class="button secondary" type="button">刷新状态</button>
+        </header>
+
+        <section id="dashboardView" class="admin-view active" aria-labelledby="viewTitle">
+          <div id="metricGrid" class="metric-grid"></div>
+          <div class="dashboard-layout">
+            <section class="surface">
+              <div class="section-heading">
+                <h2>服务地址</h2>
+                <p>现场配置 OBS 和观众访问时使用。</p>
+              </div>
+              <div id="addressList" class="address-list"></div>
+            </section>
+            <section class="surface">
+              <div class="section-heading">
+                <h2>机位状态</h2>
+                <p>在线、离线、同步异常会同时用文字和状态标识展示。</p>
+              </div>
+              <div id="dashboardCameraList" class="status-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="camerasView" class="admin-view" aria-label="机位管理">
+          <div class="split-layout">
+            <section class="surface">
+              <div class="section-heading">
+                <h2>机位列表</h2>
+                <p>MVP 支持 2 到 4 个独立 OBS 推流机位。</p>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>机位</th>
+                      <th>状态</th>
+                      <th>OBS 配置</th>
+                      <th>同步</th>
+                      <th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cameraTableBody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="surface">
+              <div class="section-heading">
+                <h2 id="cameraFormTitle">新增机位</h2>
+                <p>流密钥可自动生成，来源 IP 留空时允许局域网内任意 OBS。</p>
+              </div>
+              <form id="cameraForm" class="stacked-form">
+                <input id="cameraEditingId" type="hidden">
+                <label>
+                  <span>机位名称</span>
+                  <input id="cameraName" class="input" required>
+                </label>
+                <label>
+                  <span>机位 ID</span>
+                  <input id="cameraId" class="input" placeholder="main-camera">
+                </label>
+                <label>
+                  <span>流密钥</span>
+                  <input id="cameraStreamKey" class="input" placeholder="留空则自动生成">
+                </label>
+                <label>
+                  <span>允许 OBS 来源 IP</span>
+                  <input id="cameraAllowedIp" class="input" placeholder="例如 192.168.1.25">
+                </label>
+                <label>
+                  <span>排序</span>
+                  <input id="cameraSortOrder" class="input" type="number" min="1" value="1">
+                </label>
+                <label>
+                  <span>备注</span>
+                  <textarea id="cameraNote" class="input" rows="3"></textarea>
+                </label>
+                <div class="check-grid">
+                  <label class="check-row"><input id="cameraEnabled" type="checkbox" checked> 启用推流与播放</label>
+                  <label class="check-row"><input id="cameraVisible" type="checkbox" checked> 前台展示</label>
+                  <label class="check-row"><input id="cameraDefault" type="checkbox"> 设为默认机位</label>
+                </div>
+                <div class="form-actions">
+                  <button class="button primary" type="submit">保存机位</button>
+                  <button id="cameraResetButton" class="button ghost" type="button">清空表单</button>
+                </div>
+                <p id="cameraFormMessage" class="form-message" role="status" aria-live="polite"></p>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section id="settingsView" class="admin-view" aria-label="系统设置">
+          <section class="surface narrow">
+            <div class="section-heading">
+              <h2>系统设置</h2>
+              <p>端口和 HLS 源配置变更后需要重启服务。</p>
+            </div>
+            <form id="settingsForm" class="stacked-form">
+              <label>
+                <span>直播标题</span>
+                <input id="settingLiveTitle" class="input">
+              </label>
+              <label>
+                <span>无直播提示文案</span>
+                <input id="settingNoLiveMessage" class="input">
+              </label>
+              <div class="form-grid">
+                <label>
+                  <span>HTTP 端口</span>
+                  <input id="settingHttpPort" class="input" type="number" min="1" max="65535">
+                </label>
+                <label>
+                  <span>RTMP 端口</span>
+                  <input id="settingRtmpPort" class="input" type="number" min="1" max="65535">
+                </label>
+                <label>
+                  <span>HLS 分片时长</span>
+                  <input id="settingHlsSegmentDuration" class="input" type="number" min="1" max="10">
+                </label>
+                <label>
+                  <span>展示 IP</span>
+                  <input id="settingDisplayIp" class="input" placeholder="留空自动选择">
+                </label>
+              </div>
+              <label>
+                <span>HLS 源地址模式</span>
+                <input id="settingHlsPattern" class="input" placeholder="http://127.0.0.1:8888/live/{stream_key}/{path}">
+              </label>
+              <div class="check-grid">
+                <label class="check-row"><input id="settingShowOffline" type="checkbox"> 前台展示离线机位</label>
+                <label class="check-row"><input id="settingAllowUnknownIp" type="checkbox"> 允许未配置来源 IP 的推流</label>
+              </div>
+              <label>
+                <span>管理员新密码</span>
+                <input id="settingNewPassword" class="input" type="password" autocomplete="new-password" placeholder="不修改则留空，至少 10 位">
+              </label>
+              <div class="readonly-row">
+                <span>日志保留周期</span>
+                <strong>7 天</strong>
+              </div>
+              <button class="button primary" type="submit">保存设置</button>
+              <p id="settingsMessage" class="form-message" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+        </section>
+
+        <section id="logsView" class="admin-view" aria-label="日志">
+          <section class="surface">
+            <div class="section-heading">
+              <h2>最近日志</h2>
+              <p>推流、后台登录、配置变更和错误会保留 7 天。</p>
+            </div>
+            <div id="logList" class="log-list"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="/admin.js?v=20260703-4"></script>
+  </body>
+</html>

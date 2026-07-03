@@ -1,0 +1,17 @@
+{
+  "name": "live-broadcast-lan",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "LAN multi-camera live broadcast MVP with admin console and HLS playback.",
+  "scripts": {
+    "start": "node src/server.js",
+    "check": "node --check src/server.js"
+  },
+  "dependencies": {
+    "hls.js": "^1.5.20"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

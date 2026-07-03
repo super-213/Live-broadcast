@@ -1,0 +1,14 @@
+node_modules/
+.npm-cache/
+run/
+data/app-state.json
+data/INITIAL_ADMIN_PASSWORD.txt
+data/logs/
+data/streams/
+data/sync/
+*.log
+._*
+**/._*
+__pycache__/
+*.pyc
+.codex/
